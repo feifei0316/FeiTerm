@@ -1,31 +1,75 @@
-# FeiTerm
+# React + TypeScript + Vite
 
-FeiTerm 是一款面向开发者和运维人员的现代化跨平台终端客户端，目标是做到界面简洁、启动快速、操作直观、包体积轻量。
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## 计划技术栈
+Currently, two official plugins are available:
 
-- Tauri 2
-- React + TypeScript + Vite
-- Ant Design + CSS Modules
-- Zustand
-- xterm.js
-- Rust + Tokio
-- portable-pty
-- 系统 OpenSSH（首期）
-- SQLite / JSON 配置存储
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## 首期目标
+## React Compiler
 
-- Windows 本地终端：PowerShell、CMD、Git Bash、WSL
-- 多标签页
-- 会话管理
-- 系统 SSH
-- 深色和浅色主题
-- 字体、快捷键与终端设置
-- 工作区恢复
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-完整开发计划见 [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md)。
+## Expanding the ESLint configuration
 
-## 项目状态
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-项目目前处于规划和基础架构阶段。
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
+
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+
+```
+
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+
+```
